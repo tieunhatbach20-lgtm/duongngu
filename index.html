@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc nghiệm Môi trường</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background: #e8f5e9;
+            color: #2d5016;
+            padding: 10px;
+            max-width: 100%;
+        }
+        
+        .header {
+            background: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 15px 10px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .title {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .score-box {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .score-item {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .score-label {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .score-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .current-score {
+            color: #4CAF50;
+        }
+        
+        .total-score {
+            color: #FF9800;
+        }
+        
+        .progress {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #4CAF50;
+            width: 10%;
+            transition: width 0.3s;
+        }
+        
+        .question-box {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .question-num {
+            color: #4CAF50;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+        
+        .answers {
+            margin-bottom: 15px;
+        }
+        
+        .answer-option {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .answer-option:hover {
+            background: #f1f8e9;
+        }
+        
+        .answer-option.selected {
+            border-color: #4CAF50;
+            background: #e8f5e9;
+        }
+        
+        .answer-option.correct {
+            border-color: #4CAF50;
+            background: #c8e6c9;
+        }
+        
+        .answer-option.incorrect {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+        
+        .option-letter {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .submit-btn {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .reset-btn {
+            background: #FF9800;
+            color: white;
+        }
+        
+        .btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+        }
+        
+        .result-box {
+            background: #c8e6c9;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .result-title {
+            font-size: 1.3rem;
+            color: #2E7D32;
+            margin-bottom: 10px;
+        }
+        
+        .result-score {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #4CAF50;
+            margin: 10px 0;
+        }
+        
+        .result-message {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 15px;
+        }
+        
+        .emoji {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 15px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 class="title">🌱 Trắc nghiệm Môi trường</h1>
+        <p class="subtitle">Dành cho học sinh lớp 4-6</p>
+    </div>
+    
+    <div class="score-box">
+        <div class="score-item">
+            <div class="score-label">ĐIỂM LƯỢT NÀY</div>
+            <div id="current-score" class="score-value current-score">0</div>
+        </div>
+        <div class="score-item">
+            <div class="score-label">TỔNG ĐIỂM</div>
+            <div id="total-score" class="score-value total-score">0</div>
+        </div>
+    </div>
+    
+    <div class="progress">
+        <div class="progress-info">
+            <span>Câu hỏi: <span id="current-q">1</span>/10</span>
+            <span id="progress-text">10%</span>
+        </div>
+        <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+        </div>
+    </div>
+    
+    <div class="question-box">
+        <div class="question-num">Câu hỏi số <span id="q-num">1</span></div>
+        <div id="question-text" class="question-text">Đang tải câu hỏi...</div>
+    </div>
+    
+    <div id="answers-container" class="answers">
+        <!-- Câu trả lời sẽ hiển thị ở đây -->
+    </div>
+    
+    <div class="buttons">
+        <button id="submit-btn" class="btn submit-btn" disabled>Nộp bài</button>
+        <button id="reset-btn" class="btn reset-btn">Chơi lại</button>
+    </div>
+    
+    <div id="result-box" class="result-box">
+        <!-- Kết quả sẽ hiển thị ở đây -->
+    </div>
+    
+    <div class="footer">
+        <p>Bảo vệ môi trường là bảo vệ chính chúng ta! 🌍</p>
+    </div>
+
+    <script>
+        // Ngân hàng câu hỏi rút gọn (15 câu)
+        const questions = [
+            {q: "Vỏ cam, rau củ quả thừa thuộc loại rác nào?", o: ["Rác hữu cơ", "Rác vô cơ", "Rác tái chế", "Rác độc hại"], a: 0},
+            {q: "Chai nhựa và lon nhôm có thể làm gì để bảo vệ môi trường?", o: ["Vứt chung", "Tái chế", "Chôn đất", "Đốt bỏ"], a: 1},
+            {q: "Khi ra khỏi phòng, em nên làm gì với đèn?", o: ["Tắt điện", "Để sáng", "Giảm sáng", "Không làm gì"], a: 0},
+            {q: "Loại túi nào thân thiện môi trường nhất?", o: ["Túi ni lông", "Túi giấy", "Túi vải", "Túi nhựa"], a: 2},
+            {q: "Cây xanh cung cấp khí gì cho chúng ta thở?", o: ["Các-bô-níc", "Ô-xy", "Ni-tơ", "Hi-đrô"], a: 1},
+            {q: "Pin cũ hết hạn nên xử lý thế nào?", o: ["Vứt chung", "Gom đến điểm thu gom", "Chôn đất", "Đốt bỏ"], a: 1},
+            {q: "Việc nào giúp tiết kiệm nước?", o: ["Tắm lâu", "Khóa vòi khi đánh răng", "Xả mạnh", "Dùng nước uống tưới cây"], a: 1},
+            {q: "Hành động nào là 'Giờ Trái Đất'?", o: ["Bật hết đèn", "Tắt đèn không cần thiết 1 giờ", "Dùng điện thoại", "Xem TV"], a: 1},
+            {q: "Đâu là rác tái chế?", o: ["Giấy báo cũ", "Vỏ trứng", "Xương gà", "Túi ni lông bẩn"], a: 0},
+            {q: "Tại sao không vứt rác xuống sông hồ?", o: ["Làm nước đục", "Gây ô nhiễm nước", "Làm cá chết", "Tất cả trên"], a: 3},
+            {q: "Việc nào giúp bảo vệ rừng?", o: ["Trồng cây", "Đốt rừng", "Chặt cây", "Phá rừng"], a: 0},
+            {q: "Rác hữu cơ có thể làm gì?", o: ["Làm phân bón", "Tái chế nhựa", "Đốt lấy năng lượng", "Chôn lấp"], a: 0},
+            {q: "Sử dụng phương tiện nào thân thiện nhất?", o: ["Xe máy", "Ô tô", "Xe đạp", "Xe buýt"], a: 2},
+            {q: "Em nên làm gì với quần áo cũ?", o: ["Vứt rác", "Tặng người cần", "Đốt bỏ", "Giấu tủ"], a: 1},
+            {q: "Khí thải gây ra hiện tượng gì?", o: ["Nhà kính", "Mưa axit", "Ô nhiễm không khí", "Tất cả trên"], a: 3}
+        ];
+
+        // Biến toàn cục
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let selectedAnswer = null;
+        let score = 0;
+        let totalScore = 0;
+        
+        // Khởi tạo ứng dụng
+        function initApp() {
+            // Tải tổng điểm từ localStorage
+            const savedScore = localStorage.getItem('envQuizTotalScore');
+            totalScore = savedScore ? parseInt(savedScore) : 0;
+            document.getElementById('total-score').textContent = totalScore;
+            
+            // Tạo bộ câu hỏi ngẫu nhiên
+            generateRandomQuestions();
+            
+            // Hiển thị câu hỏi đầu tiên
+            displayQuestion();
+            
+            // Gắn sự kiện cho nút
+            document.getElementById('submit-btn').addEventListener('click', submitAnswer);
+            document.getElementById('reset-btn').addEventListener('click', resetQuiz);
+        }
+        
+        // Tạo 10 câu hỏi ngẫu nhiên
+        function generateRandomQuestions() {
+            // Sao chép mảng câu hỏi
+            const allQuestions = [...questions];
+            currentQuestions = [];
+            
+            // Lấy ngẫu nhiên 10 câu
+            for (let i = 0; i < 10; i++) {
+                if (allQuestions.length === 0) break;
+                const randomIndex = Math.floor(Math.random() * allQuestions.length);
+                currentQuestions.push(allQuestions[randomIndex]);
+                allQuestions.splice(randomIndex, 1);
+            }
+            
+            // Xáo trộn đáp án cho mỗi câu hỏi
+            currentQuestions.forEach(q => {
+                const originalAnswer = q.o[q.a];
+                const options = [...q.o];
+                
+                // Xáo trộn mảng đáp án
+                for (let i = options.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [options[i], options[j]] = [options[j], options[i]];
+                }
+                
+                // Cập nhật đáp án đúng sau khi xáo trộn
+                q.o = options;
+                q.a = options.indexOf(originalAnswer);
+            });
+            
+            // Đặt lại các biến
+            currentQuestionIndex = 0;
+            selectedAnswer = null;
+            score = 0;
+            document.getElementById('current-score').textContent = '0';
+            document.getElementById('submit-btn').disabled = true;
+        }
+        
+        // Hiển thị câu hỏi hiện tại
+        function displayQuestion() {
+            if (currentQuestionIndex >= currentQuestions.length) {
+                showResults();
+                return;
+            }
+            
+            const question = currentQuestions[currentQuestionIndex];
+            
+            // Cập nhật số câu hỏi
+            document.getElementById('current-q').textContent = currentQuestionIndex + 1;
+            document.getElementById('q-num').textContent = currentQuestionIndex + 1;
+            
+            // Cập nhật thanh tiến độ
+            const progressPercent = ((currentQuestionIndex + 1) / 10) * 100;
+            document.getElementById('progress-fill').style.width = progressPercent + '%';
+            document.getElementById('progress-text').textContent = Math.round(progressPercent) + '%';
+            
+            // Hiển thị câu hỏi
+            document.getElementById('question-text').textContent = question.q;
+            
+            // Hiển thị đáp án
+            const answersContainer = document.getElementById('answers-container');
+            answersContainer.innerHTML = '';
+            
+            const letters = ['A', 'B', 'C', 'D'];
+            question.o.forEach((option, index) => {
+                const answerDiv = document.createElement('div');
+                answerDiv.className = 'answer-option';
+                answerDiv.innerHTML = `
+                    <span class="option-letter">${letters[index]}</span>
+                    ${option}
+                `;
+                
+                answerDiv.addEventListener('click', () => selectAnswer(index));
+                answersContainer.appendChild(answerDiv);
+            });
+            
+            // Đặt lại trạng thái
+            selectedAnswer = null;
+            document.getElementById('submit-btn').disabled = true;
+        }
+        
+        // Chọn đáp án
+        function selectAnswer(index) {
+            // Bỏ chọn tất cả
+            document.querySelectorAll('.answer-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Chọn đáp án được click
+            document.querySelectorAll('.answer-option')[index].classList.add('selected');
+            selectedAnswer = index;
+            document.getElementById('submit-btn').disabled = false;
+        }
+        
+        // Nộp câu trả lời
+        function submitAnswer() {
+            if (selectedAnswer === null) return;
+            
+            const question = currentQuestions[currentQuestionIndex];
+            const answerElements = document.querySelectorAll('.answer-option');
+            
+            // Đánh dấu đúng/sai
+            answerElements.forEach((el, index) => {
+                if (index === question.a) {
+                    el.classList.add('correct');
+                } else if (index === selectedAnswer && selectedAnswer !== question.a) {
+                    el.classList.add('incorrect');
+                }
+            });
+            
+            // Cộng điểm nếu đúng
+            if (selectedAnswer === question.a) {
+                score++;
+                document.getElementById('current-score').textContent = score;
+            }
+            
+            // Tắt nút nộp bài
+            document.getElementById('submit-btn').disabled = true;
+            
+            // Chuyển sang câu tiếp sau 1.5 giây
+            setTimeout(() => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < 10) {
+                    displayQuestion();
+                } else {
+                    showResults();
+                }
+            }, 1500);
+        }
+        
+        // Hiển thị kết quả
+        function showResults() {
+            // Cập nhật tổng điểm
+            totalScore += score;
+            localStorage.setItem('envQuizTotalScore', totalScore);
+            document.getElementById('total-score').textContent = totalScore;
+            
+            // Hiển thị kết quả
+            const resultBox = document.getElementById('result-box');
+            let emoji = "😊";
+            let message = "Cố gắng hơn nhé!";
+            
+            if (score >= 8) {
+                emoji = "🎉";
+                message = "Xuất sắc! Bạn là chuyên gia môi trường!";
+            } else if (score >= 6) {
+                emoji = "👍";
+                message = "Khá tốt! Tiếp tục phát huy nhé!";
+            } else if (score >= 5) {
+                emoji = "✅";
+                message = "Đạt yêu cầu! Học thêm để tốt hơn!";
+            }
+            
+            resultBox.innerHTML = `
+                <div class="emoji">${emoji}</div>
+                <div class="result-title">HOÀN THÀNH!</div>
+                <div class="result-score">${score}/10</div>
+                <div class="result-message">${message}</div>
+            `;
+            resultBox.style.display = 'block';
+        }
+        
+        // Đặt lại bài trắc nghiệm
+        function resetQuiz() {
+            // Ẩn kết quả
+            document.getElementById('result-box').style.display = 'none';
+            
+            // Tạo bộ câu hỏi mới
+            generateRandomQuestions();
+            
+            // Hiển thị câu hỏi đầu tiên
+            displayQuestion();
+        }
+        
+        // Khởi chạy ứng dụng khi trang tải xong
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
